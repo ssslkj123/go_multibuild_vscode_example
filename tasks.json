@@ -1,0 +1,25 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build-with-time", // 任务名称，需与 launch.json 中的 preLaunchTask 对应
+      "type": "shell", // 必须用 shell 类型，才能解析 $(date) 命令
+      "command": "go", // 命令主体为 go
+      "args": [
+        "build",
+        "-o", "${workspaceFolder}/__debug_bin", // 输出调试用的二进制文件（固定名称）
+        "-gcflags", "all=-N -l", // 调试必备：禁用优化和内联
+        "-ldflags", "-X main.buildTime=$(date -u +'2006-01-02T15:04:05Z')", // 传递构建时间（shell 解析 date）
+        "${workspaceFolder}" // 指定构建的包路径
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}" // 确保在项目根目录执行
+      },
+      "problemMatcher": ["$go"], // 捕获 go build 的错误输出
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+}

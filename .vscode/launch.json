@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Go Debug with Build Time",
+      "type": "go",
+      "request": "launch",
+      "mode": "exec",
+      "program": "__debug_bin",
+      "preLaunchTask": "build-with-time",
+      "args": ["--version"]
+    }
+  ]
+}
